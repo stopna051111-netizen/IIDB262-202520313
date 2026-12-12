@@ -1,0 +1,539 @@
+* {
+  box-sizing: border-box;
+}
+html {
+  width: 100%;
+  height: 100%;
+  background: #030305;
+  overflow-x: hidden;
+  overflow-y: auto;
+  scrollbar-width: none;
+}
+html::-webkit-scrollbar,
+body::-webkit-scrollbar {
+  display: none;
+}
+body {
+  margin: 0;
+  width: 100%;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  background: #030305;
+  color: #f2f2f5;
+  font-family: Arial, sans-serif;
+  overflow-x: clip;
+  isolation: isolate;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+/* HEADER & FOOTER */
+header,
+footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex: none;
+  padding: 12px 32px;
+  gap: 12px;
+  font-size: 12px;
+  font-weight: bold;
+  letter-spacing: 0.12em;
+}
+header {
+  border-bottom: 1px solid #fff3;
+}
+footer {
+  border-top: 1px solid #fff3;
+  font-size: 10px;
+}
+.header-brand,
+.header-brand a {
+  display: flex;
+  align-items: center;
+}
+.header-brand {
+  gap: 12px;
+}
+.header-brand a {
+  flex-shrink: 0;
+  cursor: pointer;
+}
+.header-brand a:hover {
+  opacity: 0.8;
+}
+.header-brand img {
+  width: 108px;
+  height: 40px;
+  object-fit: contain;
+  mix-blend-mode: screen;
+}
+.header-brand span {
+  white-space: nowrap;
+}
+
+/* ALBUM */
+main {
+  position: relative;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  min-height: 0;
+  width: 100%;
+  padding: 0 8px;
+  text-align: center;
+}
+.stage {
+  position: relative;
+  width: 1100px;
+  max-width: 100%;
+  height: 520px;
+  flex: none;
+  perspective: 2200px;
+  touch-action: pan-y;
+  overflow: hidden;
+  cursor: grab;
+  isolation: isolate;
+}
+.stage:active {
+  cursor: grabbing;
+}
+.album {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 290px;
+  aspect-ratio: 1;
+  display: block;
+  background: transparent !important;
+  color: #fff;
+  text-decoration: none;
+  transform-style: preserve-3d;
+  will-change: transform;
+  transition: none;
+}
+.album img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+.cover-front,
+.cover-back,
+.fallback,
+.tag,
+.album::after {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+.cover-front,
+.cover-back {
+  box-shadow: 0 24px 35px #0005;
+  border: 1px solid #fff5;
+}
+.cover-front {
+  transform: translateZ(1px);
+}
+.cover-back {
+  transform: rotateY(180deg) translateZ(1px);
+}
+.album:hover img {
+  filter: brightness(1.1);
+}
+.album:focus-visible {
+  outline: 4px solid #fff;
+}
+.album::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    115deg,
+    transparent 25%,
+    #fff4 48%,
+    transparent 65%
+  );
+  opacity: var(--shine, 0);
+  mix-blend-mode: screen;
+  transform: translateZ(2px);
+}
+.fallback {
+  display: grid;
+  place-items: center;
+  height: 100%;
+  padding: 20px;
+  font-size: 32px;
+  font-weight: 900;
+  letter-spacing: -0.07em;
+  line-height: 0.9;
+  color: #fff;
+  transform: translateZ(0);
+}
+.tag {
+  position: absolute;
+  bottom: 12px;
+  right: 12px;
+  padding: 8px 12px;
+  background: #111;
+  color: #fff;
+  font-size: 9px;
+  letter-spacing: 0.08em;
+  transform: translateZ(2px);
+}
+
+/* INFO */
+.info {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  padding: 0 12px;
+  min-height: 64px;
+}
+.info h2 {
+  margin: 3px 0;
+  font-size: 38px;
+  letter-spacing: -0.06em;
+}
+.info small {
+  letter-spacing: 0.15em;
+}
+button {
+  cursor: pointer;
+  border: 1px solid currentColor;
+  background: transparent;
+  border-radius: 50%;
+  width: 48px;
+  height: 48px;
+  font-size: 22px;
+  color: inherit;
+}
+.info button {
+  width: 40px;
+  height: 40px;
+  flex: none;
+}
+.listen {
+  display: inline-block;
+  margin: 7px 0;
+  padding: 10px 18px;
+  background: #e7e8ed;
+  color: #15151b;
+  border-radius: 30px;
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: bold;
+}
+.dots,
+.motion {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+.dots button {
+  width: 10px;
+  height: 10px;
+  margin: 5px;
+  padding: 0;
+  border-color: #ddd;
+}
+.motion {
+  gap: 6px;
+  margin: 8px 0;
+  max-width: 100%;
+}
+.motion button {
+  width: auto;
+  height: auto;
+  min-height: 36px;
+  padding: 9px 12px;
+  border-radius: 3px;
+  font-size: 11px;
+  font-weight: bold;
+  letter-spacing: 0.08em;
+}
+.motion button[aria-pressed="true"],
+.dots .active {
+  background: #e7e8ed;
+  color: #15151b;
+}
+
+/* INTRO */
+#synk-intro {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  isolation: isolate;
+  background: #030303;
+  color: #ddd;
+  transition: opacity 0.85s ease 0.95s;
+}
+#synk-intro .liquid-logo {
+  display: block;
+  width: 680px;
+  height: auto;
+  mix-blend-mode: screen;
+  filter: url(#liquid-metal);
+  animation: metal-in 3.6s both;
+}
+.intro-caption,
+.skip-intro {
+  position: absolute;
+  font:
+    10px Arial,
+    sans-serif;
+}
+.intro-caption {
+  bottom: 12%;
+  letter-spacing: 0.35em;
+  animation: caption-in 3s both;
+}
+.skip-intro {
+  right: 24px;
+  bottom: 24px;
+  width: auto;
+  height: auto;
+  border: 0;
+  border-radius: 0;
+  padding: 12px;
+  letter-spacing: 0.15em;
+  color: #aaa;
+}
+#synk-intro.exit {
+  opacity: 0;
+  pointer-events: none;
+}
+#synk-intro.exit .liquid-logo {
+  animation: metal-out 0.95s cubic-bezier(0.4, 0, 0.6, 1) both;
+}
+body.intro-lock {
+  overflow: hidden;
+}
+
+@keyframes metal-in {
+  0% {
+    opacity: 0;
+    transform: scale(0.72, 0.4);
+  }
+  20% {
+    opacity: 1;
+    transform: scale(1.02, 0.95);
+  }
+  45% {
+    transform: scale(0.98, 1.06);
+  }
+  75%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+@keyframes metal-out {
+  from {
+    transform: scale(1);
+    opacity: 1;
+    filter: none;
+  }
+  to {
+    transform: scale(5);
+    opacity: 0;
+    filter: blur(15px);
+  }
+}
+@keyframes caption-in {
+  0%,
+  25%,
+  100% {
+    opacity: 0;
+  }
+  50%,
+  85% {
+    opacity: 0.65;
+  }
+}
+
+/* LARGE DESKTOP */
+@media (min-width: 1600px) {
+  .stage {
+    width: 1500px;
+  }
+}
+
+/* LAPTOP */
+@media (min-width: 1025px) and (max-width: 1200px) {
+  .stage {
+    width: 960px;
+    perspective: 1600px;
+  }
+  .album {
+    width: 270px;
+  }
+}
+
+/* TABLET */
+@media (max-width: 1024px) {
+  header,
+  footer {
+    padding: 12px 24px;
+  }
+  .album {
+    width: 190px;
+  }
+  .stage {
+    width: 580px;
+    height: 440px;
+    perspective: 1000px;
+  }
+  .info h2 {
+    font-size: 30px;
+  }
+  .fallback {
+    font-size: 24px;
+  }
+  .motion {
+    max-width: 650px;
+  }
+  #synk-intro .liquid-logo {
+    width: 520px;
+  }
+}
+
+/* MOBILE */
+@media (max-width: 600px) {
+  header,
+  footer {
+    padding: 14px 12px;
+    font-size: 12px;
+    letter-spacing: 0.03em;
+    gap: 6px;
+  }
+  .header-brand {
+    gap: 6px;
+  }
+  .header-brand img {
+    width: 85px;
+    height: 35px;
+  }
+  header > span,
+  footer > span {
+    white-space: normal;
+  }
+  main {
+    justify-content: center;
+    padding-top: 60px;
+    padding-bottom: 12px;
+  }
+  .album {
+    width: 180px;
+  }
+  .stage {
+    width: 100%;
+    height: 420px;
+    perspective: 900px;
+  }
+  .info {
+    min-height: 58px;
+    margin-top: 30px;
+  }
+  .info h2 {
+    font-size: 24px;
+  }
+  .info small {
+    font-size: 10px;
+  }
+  .motion {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    width: 300px;
+    gap: 5px;
+    margin: 14px 0;
+  }
+  .motion button {
+    font-size: 10px;
+    padding: 8px 4px;
+    min-height: 38px;
+  }
+  .tag {
+    font-size: 7px;
+    padding: 4px;
+    bottom: 5px;
+    right: 5px;
+  }
+  .listen {
+    font-size: 11px;
+    margin: 10px 0;
+  }
+  .dots button {
+    margin: 4px;
+  }
+  .fallback {
+    padding: 5px;
+    font-size: 18px;
+  }
+  #synk-intro .liquid-logo {
+    width: 330px;
+  }
+}
+
+@media (max-width: 360px) {
+  #synk-intro .liquid-logo {
+    width: 280px;
+  }
+  .motion {
+    width: 280px;
+  }
+  .header-brand span {
+    white-space: normal;
+  }
+}
+
+@media (max-height: 800px) and (min-width: 601px) {
+  .stage {
+    height: 420px;
+  }
+}
+
+@media (max-height: 650px) and (min-width: 601px) {
+  main {
+    justify-content: flex-start;
+  }
+  .info {
+    min-height: 44px;
+  }
+  .motion,
+  .listen {
+    margin: 4px 0;
+  }
+  .motion button {
+    min-height: 30px;
+    padding: 5px 10px;
+  }
+}
+
+body.resizing * {
+  transition: none !important;
+  animation-play-state: paused !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
+  #synk-intro .liquid-logo,
+  .intro-caption {
+    animation: none;
+    filter: none;
+  }
+}
